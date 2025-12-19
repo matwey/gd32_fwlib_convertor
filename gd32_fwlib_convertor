@@ -28,7 +28,7 @@ TARGET_DIR=$(basename $ARCHIVE_FILE "."$ARCHIVE_FILE_EXT)
 
 PART_FAMILY=$(echo $ARCHIVE_FILE|awk -F '_' '{print $1}')
 
-if [ "$ARCHIVE_FILE_EXT""x" != "rar""x" ] && [ "$ARCHIVE_FILE_EXT""x" != "zip""x" ]; then
+if [ "$ARCHIVE_FILE_EXT""x" != "rar""x" ] && [ "$ARCHIVE_FILE_EXT""x" != "zip""x" ] && [ "$ARCHIVE_FILE_EXT""x" != "7z""x" ]; then
   echo "Wrong file extension."
   exit
 fi
@@ -42,6 +42,10 @@ fi
 
 if [ "$ARCHIVE_FILE_EXT""x" == "zip""x" ]; then
   unzip -q $ARCHIVE_FILE
+fi
+
+if [ "$ARCHIVE_FILE_EXT""x" == "7z""x" ]; then
+  7z x $ARCHIVE_FILE
 fi
 
 # extracted, process and convert
